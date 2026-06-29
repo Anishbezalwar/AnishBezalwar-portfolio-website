@@ -1,0 +1,215 @@
+{
+    "course": [
+  {
+    "id": 1,
+    "title": "Complete Guitar Mastery",
+    "category": "Instrument",
+    "level": "Beginner to Advanced",
+    "instructor": "Aarav Mehta",
+    "duration": "12 Weeks",
+    "price": 4999,
+    "rating": 4.9,
+    "studentsEnrolled": 3200,
+    "language": "English",
+    "thumbnail": "https://example.com/images/guitar-course.jpg",
+    "description": "Learn acoustic and electric guitar from basics to advanced solo techniques with practical exercises, live sessions, and professional guidance.",
+    "features": [
+      "120+ Video Lessons",
+      "Live Practice Sessions",
+      "Chord & Scale Training",
+      "Downloadable Notes",
+      "Certificate of Completion"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Professional Vocal Training",
+    "category": "Vocals",
+    "level": "Intermediate",
+    "instructor": "Riya Sharma",
+    "duration": "10 Weeks",
+    "price": 3999,
+    "rating": 4.8,
+    "studentsEnrolled": 2100,
+    "language": "English",
+    "thumbnail": "https://example.com/images/vocal-course.jpg",
+    "description": "Improve your singing skills with breathing techniques, pitch control, voice modulation, and stage performance training.",
+    "features": [
+      "Daily Vocal Exercises",
+      "Breathing Techniques",
+      "Pitch Correction Training",
+      "Performance Tips",
+      "Weekly Assessments"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Music Production & Mixing",
+    "category": "Production",
+    "level": "Advanced",
+    "instructor": "Kabir Verma",
+    "duration": "14 Weeks",
+    "price": 6999,
+    "rating": 4.9,
+    "studentsEnrolled": 1800,
+    "language": "English",
+    "thumbnail": "https://example.com/images/music-production.jpg",
+    "description": "Master DAWs, beat creation, sound design, mixing, and mastering techniques used by professional music producers.",
+    "features": [
+      "FL Studio & Ableton Basics",
+      "Beat Making",
+      "Sound Engineering",
+      "Mixing & Mastering",
+      "Project-Based Learning"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Piano Essentials Program",
+    "category": "Instrument",
+    "level": "Beginner",
+    "instructor": "Neha Kapoor",
+    "duration": "8 Weeks",
+    "price": 3499,
+    "rating": 4.7,
+    "studentsEnrolled": 2700,
+    "language": "English",
+    "thumbnail": "https://example.com/images/piano-course.jpg",
+    "description": "Learn piano fundamentals including finger placement, chords, scales, rhythm, and popular song performances.",
+    "features": [
+      "Interactive Lessons",
+      "Keyboard Exercises",
+      "Sheet Music Practice",
+      "Rhythm Training",
+      "Beginner Friendly"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "DJ & Electronic Music Course",
+    "category": "DJ",
+    "level": "Intermediate to Advanced",
+    "instructor": "Arjun Malhotra",
+    "duration": "9 Weeks",
+    "price": 5499,
+    "rating": 4.8,
+    "studentsEnrolled": 1500,
+    "language": "English",
+    "thumbnail": "https://example.com/images/dj-course.jpg",
+    "description": "Learn professional DJ techniques, electronic music creation, transitions, remixing, and live performance setup.",
+    "features": [
+      "DJ Controller Training",
+      "Live Mixing Sessions",
+      "Electronic Beat Creation",
+      "Remixing Techniques",
+      "Performance Certification"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Songwriting & Lyricism",
+    "category": "Songwriting",
+    "level": "All Levels",
+    "instructor": "Sana Ali",
+    "duration": "6 Weeks",
+    "price": 2999,
+    "rating": 4.7,
+    "studentsEnrolled": 2200,
+    "language": "English",
+    "thumbnail": "https://example.com/images/songwriting-course.jpg",
+    "description": "Unlock your creativity with songwriting techniques, lyric writing, melody creation, and storytelling in music.",
+    "features": [
+      "Creative Writing Exercises",
+      "Melody Composition",
+      "Lyric Structuring",
+      "Genre-Specific Training",
+      "Peer Feedback Sessions"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Drum Mastery Course",
+    "category": "Instrument",
+    "level": "Beginner to Intermediate",
+    "instructor": "Rahul Singh",
+    "duration": "10 Weeks",
+    "price": 4499,
+    "rating": 4.8,
+    "studentsEnrolled": 1900,
+    "language": "English",
+    "thumbnail": "https://example.com/images/drum-course.jpg",
+    "description": "Learn drumming techniques, rhythm patterns, coordination exercises, and performance skills for various music genres.",
+    "features": [
+      "Video Tutorials",
+      "Rhythm Training",
+      "Coordination Exercises",
+      "Genre-Specific Drumming",
+      "Live Practice Sessions"
+    ]
+  },
+    {
+        "id": 8,
+        "title": "Music Theory & Composition",
+        "category": "Theory",
+        "level": "All Levels",
+        "instructor": "Ananya Desai",
+        "duration": "12 Weeks",
+        "price": 3999,
+        "rating": 4.9,
+        "studentsEnrolled": 2500,
+        "language": "English",
+        "thumbnail": "https://example.com/images/music-theory.jpg",
+        "description": "Master music theory concepts, composition techniques, harmony, and arrangement for creating original music.",
+        "features": [
+        "Theory Lessons",
+        "Composition Exercises",
+        "Harmony Training",
+        "Arrangement Techniques",
+        "Project-Based Learning"
+        ]
+    }
+    ,
+    {
+        "id": 9,
+        "title": "Sitar & Indian Classical Music",
+        "category": "Instrument",
+        "level": "Beginner to Advanced",
+        "instructor": "Vikram Rao",
+        "duration": "14 Weeks",
+        "price": 5999,
+        "rating": 4.8,
+        "studentsEnrolled": 1200,
+        "language": "English",
+        "thumbnail": "https://example.com/images/sitar-course.jpg",
+        "description": "Learn sitar playing techniques, ragas, talas, and improvisation in Indian classical music with expert guidance.",
+        "features": [
+        "Video Lessons",
+        "Raga & Tala Training",
+        "Improvisation Techniques",
+        "Live Practice Sessions",
+        "Cultural Insights"
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Music Business & Marketing",
+        "category": "Business",
+        "level": "All Levels",
+        "instructor": "Priya Nair",
+        "duration": "8 Weeks",
+        "price": 2999,
+        "rating": 4.7,
+        "studentsEnrolled": 1800,
+        "language": "English",
+        "thumbnail": "https://example.com/images/music-business.jpg",
+        "description": "Learn music industry insights, marketing strategies, branding, and monetization techniques for independent artists.",
+        "features": [
+        "Industry Overview",
+        "Marketing Strategies",
+        "Branding Techniques",
+        "Monetization Methods",
+        "Case Studies"
+        ]
+    }
+]
+}
