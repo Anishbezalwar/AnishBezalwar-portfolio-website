@@ -1,33 +1,79 @@
-import FeaturedCourses from "../components/ui/FeaturedCourses";
-import HeroSection from "../components/ui/HeroSection";
-import MusiccardTestimonial from "../components/Testimonialcard";
-import WhyChooseUs from "../components/ui/WhyChooseus";
-import { GridBackgroundDemo } from "../components/ui/Background";
-import { InfiniteMovingCards } from "../components/ui/infinite-moving-cards";
-import { cn } from "../utils/cn";
-import UpcomingWebinar from "../components/ui/upcoimingwebinar";  
-import Instructor from "../components/ui/Instructor";
-import Footer from "../components/ui/Foooter";
+"use client";
+
+import React, { useState } from "react";
+import Navbar from "../components/portfolio/Navbar";
+import CommandPalette from "../components/portfolio/CommandPalette";
+import HeroSection from "../components/portfolio/HeroSection";
+import AboutSection from "../components/portfolio/AboutSection";
+import DeveloperDashboard from "../components/portfolio/DeveloperDashboard";
+import SkillsSection from "../components/portfolio/SkillsSection";
+import ExperienceSection from "../components/portfolio/ExperienceSection";
+import ProjectsSection from "../components/portfolio/ProjectsSection";
+import CertificateGallery from "../components/portfolio/CertificateGallery";
+import ResumeCenter from "../components/portfolio/ResumeCenter";
+import GitHubSection from "../components/portfolio/GitHubSection";
+import EducationSection from "../components/portfolio/EducationSection";
+import AchievementsSection from "../components/portfolio/AchievementsSection";
+import ContactSection from "../components/portfolio/ContactSection";
+import FooterSection from "../components/portfolio/FooterSection";
+import FloatingDock from "../components/portfolio/FloatingDock";
 
 export default function Home() {
+
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
   return (
-    <main className="min-h-screen bg-black/[0.96] antialiased bg-grid-white/[0.02] ">
-    
+    <main className="min-h-screen bg-black text-white antialiased selection:bg-teal-500 selection:text-black">
+      {/* Sticky Shrinking Glass Navigation Bar */}
+      <Navbar onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
 
-     <HeroSection />
+      {/* Quick Navigation Command Palette (Ctrl + K) */}
+      <CommandPalette
+        open={commandPaletteOpen}
+        onOpenChange={setCommandPaletteOpen}
+      />
 
-     <FeaturedCourses />
+      {/* 100vh Hero Section */}
+      <HeroSection />
 
-<WhyChooseUs />
+      {/* Storytelling About Section */}
+      <AboutSection />
 
+      {/* Developer Dashboard Admin Panel */}
+      <DeveloperDashboard />
 
-<MusiccardTestimonial />
+      {/* Skill Intelligence & Tech Stack */}
+      <SkillsSection />
 
-<UpcomingWebinar />
-      
-      <Instructor />
+      {/* Internships & Work Experience */}
+      <ExperienceSection />
 
-      <Footer />
+      {/* Featured Engineering Projects */}
+      <ProjectsSection />
+
+      {/* Verified Certificates Gallery */}
+      <CertificateGallery />
+
+      {/* Interactive Resume Center */}
+      <ResumeCenter />
+
+      {/* Live GitHub Analytics */}
+      <GitHubSection />
+
+      {/* Academic Qualifications & Education */}
+      <EducationSection />
+
+      {/* Milestones & Achievement Metrics */}
+      <AchievementsSection />
+
+      {/* Direct Contact & Inquiry Form */}
+      <ContactSection />
+
+      {/* Footer */}
+      <FooterSection />
+
+      {/* Floating Magic UI Dock with Email, GitHub & LinkedIn */}
+      <FloatingDock />
     </main>
   );
 }

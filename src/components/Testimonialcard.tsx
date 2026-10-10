@@ -60,7 +60,7 @@ function MusiccardTestimonial() {
             </span>
             <br />
             <span className="bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 bg-clip-text text-transparent">
-             Vioces of Success
+              Voices of Success
             </span>
           </h2>
 
