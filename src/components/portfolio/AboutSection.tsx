@@ -216,11 +216,10 @@ export default function AboutSection() {
 
   const activeCard = cards[activeIndex];
 
-  // Responsive offsets for cascading depth arrangement starting at the far left
+  // Responsive offsets for cascading depth arrangement
   const isMobile = windowWidth < 640;
   const isTablet = windowWidth >= 640 && windowWidth < 1024;
-  const xStep = isMobile ? 12 : isTablet ? 28 : 45;
-  const yStep = isMobile ? 8 : isTablet ? 12 : 16;
+  const yStep = isMobile ? 10 : isTablet ? 14 : 16;
 
   return (
     <section id="about" className="py-24 bg-[#080B11] text-white relative overflow-hidden border-t border-neutral-900">
@@ -244,13 +243,13 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Dynamic Ambient Glow Behind Deck */}
-        <div className="relative w-full max-w-7xl mx-auto mb-16">
+        {/* Dynamic Ambient Glow Behind Deck (Perfectly Centered) */}
+        <div className="relative w-full max-w-4xl mx-auto mb-16 flex flex-col items-center">
           <div className={`absolute -inset-4 bg-gradient-to-r ${activeCard.ambientGlow} blur-3xl opacity-60 transition-all duration-700 pointer-events-none rounded-full`} />
 
-          {/* 3D Cascading Stacked Cards Deck Container (Far Left Aligned) */}
+          {/* 3D Cascading Stacked Cards Deck Container (Perfectly Centered) */}
           <div
-            className="relative w-full h-[460px] sm:h-[420px] flex items-center justify-start cursor-pointer"
+            className="relative w-full max-w-[94%] sm:max-w-[580px] md:max-w-[680px] lg:max-w-[760px] h-[460px] sm:h-[400px] flex items-center justify-center cursor-pointer mx-auto"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             style={{ perspective: "1000px" }}
@@ -262,15 +261,15 @@ export default function AboutSection() {
               const isDropping = animatingOut === idx;
 
               // Compute 3D parameters:
-              // Active Front card (stackPos 0): Hard aligned at left-0 (Most Left side of laptop screen)
-              // Receding cards (stackPos 1, 2, 3): Stacked behind it, receding to the right
-              const xVal = isDropping ? 15 : stackPos * xStep;
+              // Front card: Dead-centered at x=0, y=0, scale=1
+              // Receding cards (stackPos 1, 2, 3): Centered horizontally, layered upward with scale depth
+              const xVal = isDropping ? 0 : 0;
               const yVal = isDropping ? 140 : -stackPos * yStep;
-              const scaleVal = isDropping ? 0.94 : 1 - stackPos * 0.06;
-              const rotateYVal = isDropping ? 0 : -stackPos * 2.5;
-              const rotateZVal = isDropping ? 4 : stackPos * 1.2;
+              const scaleVal = isDropping ? 0.94 : 1 - stackPos * 0.045;
+              const rotateYVal = isDropping ? 0 : 0;
+              const rotateZVal = isDropping ? 3 : 0;
               const zIndexVal = isDropping ? 50 : 40 - stackPos * 10;
-              const opacityVal = isDropping ? 0 : isFront ? 1 : Math.max(0.4, 0.92 - stackPos * 0.16);
+              const opacityVal = isDropping ? 0 : isFront ? 1 : Math.max(0.45, 0.94 - stackPos * 0.16);
 
               return (
                 <motion.div
@@ -305,7 +304,7 @@ export default function AboutSection() {
                     duration: prefersReducedMotion ? 0.1 : isDropping ? 0.28 : 0.55,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`absolute left-0 w-[94%] sm:w-[580px] md:w-[680px] lg:w-[760px] p-5 sm:p-7 rounded-3xl bg-gradient-to-br ${card.bgGradient} border ${
+                  className={`absolute w-full p-5 sm:p-7 rounded-3xl bg-gradient-to-br ${card.bgGradient} border ${
                     isFront
                       ? `${card.borderColor} ${card.activeGlow}`
                       : "border-neutral-800/90 shadow-2xl hover:border-neutral-700/80 cursor-pointer"
@@ -355,6 +354,28 @@ export default function AboutSection() {
                     ))}
                   </div>
                 </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Interactive Centered Deck Pagination Navigation */}
+          <div className="mt-6 flex items-center justify-center gap-2 sm:gap-3 flex-wrap z-20">
+            {cards.map((c, i) => {
+              const isCurrent = activeIndex === i;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => handleSelectCard(i)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer border ${
+                    isCurrent
+                      ? `${c.badgeStyle} shadow-[0_0_15px_rgba(20,184,166,0.3)] scale-105`
+                      : "bg-neutral-900/80 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700"
+                  }`}
+                  aria-label={`Switch to ${c.title}`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${isCurrent ? "bg-current animate-pulse" : "bg-neutral-600"}`} />
+                  <span>{c.title}</span>
+                </button>
               );
             })}
           </div>
