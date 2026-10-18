@@ -16,6 +16,7 @@
     "@react-three/fiber": "^9.8.1",
     "@types/pdfkit": "^0.17.6",
     "@types/three": "^0.185.4",
+    "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "is-unicode-supported": "^2.1.0",
