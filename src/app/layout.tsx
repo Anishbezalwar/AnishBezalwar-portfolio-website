@@ -5,6 +5,7 @@ import ScrollProgress from "../components/ui/ScrollProgress";
 import { AuthProvider } from "../context/AuthContext";
 import AuthModal from "../components/portfolio/AuthModal";
 import JwtInspectorModal from "../components/portfolio/JwtInspectorModal";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const inter = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,7 @@ export default function RootLayout({
           <AuthModal />
           <JwtInspectorModal />
         </AuthProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
