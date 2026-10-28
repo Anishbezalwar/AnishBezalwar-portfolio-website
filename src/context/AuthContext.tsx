@@ -7,7 +7,27 @@ import {
   UserRole,
   DeveloperStatus,
   SecurityAuditLog,
+  VisitorEntry,
+  VisitorStats,
 } from "../types/auth";
+
+export interface RecruiterLoginData {
+  name?: string;
+  email?: string;
+  company?: string;
+  purpose?: string;
+  note?: string;
+  linkedin?: string;
+}
+
+export interface DeveloperLoginData {
+  githubUsername?: string;
+  name?: string;
+  email?: string;
+  company?: string;
+  avatarUrl?: string;
+  note?: string;
+}
 
 interface AuthContextType {
   user: AuthUser | null;
@@ -17,19 +37,28 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   isAuthModalOpen: boolean;
-  authModalTab: "admin" | "recruiter";
+  authModalTab: "admin" | "recruiter" | "developer";
   isJwtInspectorOpen: boolean;
+  isUserProfileOpen: boolean;
   developerStatus: DeveloperStatus;
   auditLogs: SecurityAuditLog[];
-  openAuthModal: (tab?: "admin" | "recruiter") => void;
+  visitors: VisitorEntry[];
+  visitorStats: VisitorStats;
+  openAuthModal: (tab?: "admin" | "recruiter" | "developer") => void;
   closeAuthModal: () => void;
   openJwtInspector: () => void;
   closeJwtInspector: () => void;
+  openUserProfile: () => void;
+  closeUserProfile: () => void;
   login: (username: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  loginAsRecruiter: (name?: string, company?: string) => Promise<{ success: boolean }>;
+  loginAsRecruiter: (data?: RecruiterLoginData | string, legacyCompany?: string) => Promise<{ success: boolean }>;
+  loginAsDeveloper: (data: DeveloperLoginData) => Promise<{ success: boolean }>;
   loginWithGithub: () => Promise<{ success: boolean }>;
+  updateUserProfile: (updatedFields: Partial<AuthUser>) => Promise<{ success: boolean }>;
   logout: () => Promise<void>;
   updateDeveloperStatus: (statusUpdates: Partial<DeveloperStatus>) => void;
+  refreshVisitors: () => Promise<void>;
+  removeVisitor: (id: string) => Promise<boolean>;
 }
 
 const initialDeveloperStatus: DeveloperStatus = {
@@ -60,6 +89,13 @@ const initialAuditLogs: SecurityAuditLog[] = [
   },
 ];
 
+const initialVisitorStats: VisitorStats = {
+  total: 3,
+  recruiters: 2,
+  developers: 1,
+  activeToday: 3,
+};
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -68,10 +104,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [decodedToken, setDecodedToken] = useState<DecodedJwt | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalTab, setAuthModalTab] = useState<"admin" | "recruiter">("admin");
+  const [authModalTab, setAuthModalTab] = useState<"admin" | "recruiter" | "developer">("recruiter");
   const [isJwtInspectorOpen, setIsJwtInspectorOpen] = useState(false);
+  const [isUserProfileOpen, setIsUserProfileOpen] = useState(false);
   const [developerStatus, setDeveloperStatus] = useState<DeveloperStatus>(initialDeveloperStatus);
   const [auditLogs, setAuditLogs] = useState<SecurityAuditLog[]>(initialAuditLogs);
+  const [visitors, setVisitors] = useState<VisitorEntry[]>([]);
+  const [visitorStats, setVisitorStats] = useState<VisitorStats>(initialVisitorStats);
 
   const addAuditLog = useCallback(
     (action: string, status: "SUCCESS" | "WARNING" | "INFO" = "SUCCESS", actorRole: UserRole = "ADMIN") => {
@@ -79,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         id: `log_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
         timestamp: new Date().toLocaleTimeString("en-US", { hour12: false }) + " UTC",
         action,
-        actor: user?.email || (actorRole === "RECRUITER" ? "recruiter_guest" : "anonymous_visitor"),
+        actor: user?.email || (actorRole === "RECRUITER" ? "recruiter_guest" : actorRole === "DEVELOPER" ? "dev_peer" : "anonymous_visitor"),
         role: actorRole,
         ip: "client_session",
         status,
@@ -89,9 +128,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [user]
   );
 
-  // Initialize session from server cookie / localStorage
+  const refreshVisitors = useCallback(async () => {
+    try {
+      const res = await fetch("/api/visitors");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.visitors) {
+          setVisitors(data.visitors);
+        }
+        if (data.stats) {
+          setVisitorStats(data.stats);
+        }
+      }
+    } catch (e) {
+      console.warn("Failed to refresh visitors list:", e);
+    }
+  }, []);
+
+  // Initialize session from server cookie / localStorage and fetch visitors
   useEffect(() => {
-    async function checkSession() {
+    async function init() {
       try {
         const res = await fetch("/api/auth/session");
         if (res.ok) {
@@ -101,6 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setToken(data.token);
             setDecodedToken(data.decodedToken);
             setIsLoading(false);
+            refreshVisitors();
             return;
           }
         }
@@ -119,13 +176,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.warn("Session check fallback:", e);
       } finally {
         setIsLoading(false);
+        refreshVisitors();
       }
     }
 
-    checkSession();
-  }, []);
+    init();
+  }, [refreshVisitors]);
 
-  const openAuthModal = useCallback((tab: "admin" | "recruiter" = "admin") => {
+  const openAuthModal = useCallback((tab: "admin" | "recruiter" | "developer" = "recruiter") => {
     setAuthModalTab(tab);
     setIsAuthModalOpen(true);
   }, []);
@@ -140,6 +198,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const closeJwtInspector = useCallback(() => {
     setIsJwtInspectorOpen(false);
+  }, []);
+
+  const openUserProfile = useCallback(() => {
+    setIsUserProfileOpen(true);
+  }, []);
+
+  const closeUserProfile = useCallback(() => {
+    setIsUserProfileOpen(false);
   }, []);
 
   const login = useCallback(
@@ -163,22 +229,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem("dev_auth_session", JSON.stringify(data));
         addAuditLog(`Admin authentication successful via passkey (HS256 session token issued)`, "SUCCESS", "ADMIN");
         setIsAuthModalOpen(false);
+        refreshVisitors();
         return { success: true };
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : "Network error during authentication";
         return { success: false, error: message };
       }
     },
-    [addAuditLog]
+    [addAuditLog, refreshVisitors]
   );
 
   const loginAsRecruiter = useCallback(
-    async (name?: string, company?: string) => {
+    async (dataInput?: RecruiterLoginData | string, legacyCompany?: string) => {
       try {
+        const payload =
+          typeof dataInput === "string"
+            ? {
+                action: "recruiter_login",
+                recruiterName: dataInput,
+                recruiterCompany: legacyCompany,
+              }
+            : {
+                action: "recruiter_login",
+                recruiterName: dataInput?.name,
+                recruiterEmail: dataInput?.email,
+                recruiterCompany: dataInput?.company,
+                recruiterPurpose: dataInput?.purpose,
+                recruiterNote: dataInput?.note,
+                recruiterLinkedin: dataInput?.linkedin,
+              };
+
         const res = await fetch("/api/auth/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "recruiter_login", recruiterName: name, recruiterCompany: company }),
+          body: JSON.stringify(payload),
         });
 
         const data = await res.json();
@@ -189,6 +273,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           localStorage.setItem("dev_auth_session", JSON.stringify(data));
           addAuditLog(`Recruiter session fast-pass activated for '${data.user.name}' (${data.user.company || "Partner"})`, "SUCCESS", "RECRUITER");
           setIsAuthModalOpen(false);
+          refreshVisitors();
           return { success: true };
         }
         return { success: false };
@@ -196,7 +281,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { success: false };
       }
     },
-    [addAuditLog]
+    [addAuditLog, refreshVisitors]
+  );
+
+  const loginAsDeveloper = useCallback(
+    async (devData: DeveloperLoginData) => {
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "developer_login",
+            githubUsername: devData.githubUsername,
+            developerName: devData.name,
+            developerEmail: devData.email,
+            developerCompany: devData.company,
+            avatarUrl: devData.avatarUrl,
+            recruiterNote: devData.note,
+          }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          setUser(data.user);
+          setToken(data.token);
+          setDecodedToken(data.decodedToken);
+          localStorage.setItem("dev_auth_session", JSON.stringify(data));
+          addAuditLog(`Developer peer check-in verified for @${devData.githubUsername || data.user.name}`, "SUCCESS", "DEVELOPER");
+          setIsAuthModalOpen(false);
+          refreshVisitors();
+          return { success: true };
+        }
+        return { success: false };
+      } catch {
+        return { success: false };
+      }
+    },
+    [addAuditLog, refreshVisitors]
   );
 
   const loginWithGithub = useCallback(async () => {
@@ -213,15 +334,71 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setToken(data.token);
         setDecodedToken(data.decodedToken);
         localStorage.setItem("dev_auth_session", JSON.stringify(data));
-        addAuditLog("OAuth SSO verification successful via GitHub handshake", "SUCCESS", "RECRUITER");
+        addAuditLog("OAuth SSO verification successful via GitHub handshake", "SUCCESS", "DEVELOPER");
         setIsAuthModalOpen(false);
+        refreshVisitors();
         return { success: true };
       }
       return { success: false };
     } catch {
       return { success: false };
     }
-  }, [addAuditLog]);
+  }, [addAuditLog, refreshVisitors]);
+
+  const updateUserProfile = useCallback(
+    async (updatedFields: Partial<AuthUser>) => {
+      if (!user) return { success: false };
+      try {
+        const updatedUser: AuthUser = {
+          ...user,
+          ...updatedFields,
+        };
+
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "update_profile", updatedUser }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          setUser(data.user);
+          setToken(data.token);
+          setDecodedToken(data.decodedToken);
+          localStorage.setItem("dev_auth_session", JSON.stringify(data));
+          addAuditLog(`User profile updated for '${data.user.name}'`, "SUCCESS", data.user.role);
+          refreshVisitors();
+          return { success: true };
+        }
+        return { success: false };
+      } catch (e) {
+        console.error("Update profile error:", e);
+        return { success: false };
+      }
+    },
+    [user, addAuditLog, refreshVisitors]
+  );
+
+  const removeVisitor = useCallback(
+    async (id: string) => {
+      try {
+        const res = await fetch(`/api/visitors?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.visitors) setVisitors(data.visitors);
+          if (data.stats) setVisitorStats(data.stats);
+          addAuditLog(`Visitor record ${id} removed by administrator`, "INFO", "ADMIN");
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      }
+    },
+    [addAuditLog]
+  );
 
   const logout = useCallback(async () => {
     try {
@@ -235,6 +412,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setDecodedToken(null);
       localStorage.removeItem("dev_auth_session");
       setIsJwtInspectorOpen(false);
+      setIsUserProfileOpen(false);
     }
   }, [addAuditLog, user?.role]);
 
@@ -272,17 +450,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthModalOpen,
         authModalTab,
         isJwtInspectorOpen,
+        isUserProfileOpen,
         developerStatus,
         auditLogs,
+        visitors,
+        visitorStats,
         openAuthModal,
         closeAuthModal,
         openJwtInspector,
         closeJwtInspector,
+        openUserProfile,
+        closeUserProfile,
         login,
         loginAsRecruiter,
+        loginAsDeveloper,
         loginWithGithub,
+        updateUserProfile,
         logout,
         updateDeveloperStatus,
+        refreshVisitors,
+        removeVisitor,
       }}
     >
       {children}

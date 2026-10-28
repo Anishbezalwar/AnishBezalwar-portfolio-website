@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Shield,
   Lock,
@@ -16,6 +16,11 @@ import {
   Terminal,
   ArrowRight,
   ShieldCheck,
+  Mail,
+  Building2,
+  Github,
+  Search,
+  ExternalLink,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { GithubIcon } from "../ui/icons";
@@ -27,21 +32,42 @@ export default function AuthModal() {
     authModalTab,
     login,
     loginAsRecruiter,
-    loginWithGithub,
+    loginAsDeveloper,
   } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<"admin" | "recruiter">(authModalTab);
+  const [activeTab, setActiveTab] = useState<"recruiter" | "developer" | "admin">(authModalTab);
+  
+  // Admin fields
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+  // Recruiter fields
   const [recruiterName, setRecruiterName] = useState("");
+  const [recruiterEmail, setRecruiterEmail] = useState("");
   const [recruiterCompany, setRecruiterCompany] = useState("");
+  const [recruiterPurpose, setRecruiterPurpose] = useState("Hiring Full-Time Software Engineer");
+  const [recruiterNote, setRecruiterNote] = useState("");
+  const [recruiterLinkedin, setRecruiterLinkedin] = useState("");
+
+  // GitHub developer fields
+  const [githubUser, setGithubUser] = useState("");
+  const [githubData, setGithubData] = useState<{
+    name?: string;
+    company?: string;
+    avatar_url?: string;
+    bio?: string;
+    public_repos?: number;
+  } | null>(null);
+  const [isFetchingGithub, setIsFetchingGithub] = useState(false);
+  const [devNote, setDevNote] = useState("");
+
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Sync internal tab state if modal opens with specific tab
-  React.useEffect(() => {
+  // Sync tab state
+  useEffect(() => {
     setActiveTab(authModalTab);
     setErrorMsg(null);
     setSuccessMsg(null);
@@ -77,50 +103,115 @@ export default function AuthModal() {
 
   const handleRecruiterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!recruiterName.trim() && !recruiterEmail.trim()) {
+      setErrorMsg("Please provide your name or work email to generate your visitor pass.");
+      return;
+    }
+
     setIsLoading(true);
     setErrorMsg(null);
 
-    const res = await loginAsRecruiter(recruiterName, recruiterCompany);
+    const res = await loginAsRecruiter({
+      name: recruiterName.trim() || "Verified Tech Recruiter",
+      email: recruiterEmail.trim() || "recruiter@guest.dev",
+      company: recruiterCompany.trim() || "Tech Talent Partner",
+      purpose: recruiterPurpose,
+      note: recruiterNote.trim() || "Checked in to review technical skills and explore hiring opportunities.",
+      linkedin: recruiterLinkedin.trim() || undefined,
+    });
     setIsLoading(false);
 
     if (res.success) {
-      setSuccessMsg("Recruiter VIP Mode enabled. Full access granted!");
+      setSuccessMsg("Recruiter VIP Pass generated! Welcome to Anish's portfolio.");
     } else {
-      setErrorMsg("Failed to initialize recruiter session.");
+      setErrorMsg("Failed to initialize visitor session. Please retry.");
     }
   };
 
-  const handleGithubSubmit = async () => {
+  const handleFetchGithub = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!githubUser.trim()) return;
+
+    setIsFetchingGithub(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(githubUser.trim())}`);
+      if (res.ok) {
+        const data = await res.json();
+        setGithubData({
+          name: data.name,
+          company: data.company,
+          avatar_url: data.avatar_url,
+          bio: data.bio,
+          public_repos: data.public_repos,
+        });
+      } else {
+        // Fallback placeholder if rate limited or not found
+        setGithubData({
+          name: githubUser.trim(),
+          avatar_url: `https://github.com/${githubUser.trim()}.png`,
+        });
+      }
+    } catch {
+      setGithubData({
+        name: githubUser.trim(),
+        avatar_url: `https://github.com/${githubUser.trim()}.png`,
+      });
+    } finally {
+      setIsFetchingGithub(false);
+    }
+  };
+
+  const handleDeveloperSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanUser = githubUser.trim() || "github-developer";
     setIsLoading(true);
     setErrorMsg(null);
-    const res = await loginWithGithub();
+
+    const res = await loginAsDeveloper({
+      githubUsername: cleanUser,
+      name: githubData?.name || cleanUser,
+      email: `${cleanUser.toLowerCase()}@github.peer`,
+      company: githubData?.company || "Open-Source Community",
+      avatarUrl: githubData?.avatar_url || `https://github.com/${cleanUser}.png`,
+      note: devNote.trim() || "Reviewed full-stack architecture and engineering projects.",
+    });
     setIsLoading(false);
-    if (!res.success) {
-      setErrorMsg("GitHub SSO verification failed.");
+
+    if (res.success) {
+      setSuccessMsg(`Welcome @${cleanUser}! Verified developer peer session started.`);
+    } else {
+      setErrorMsg("Failed to initialize developer session.");
     }
+  };
+
+  const quickRecruiterSample = (name: string, comp: string, email: string) => {
+    setRecruiterName(name);
+    setRecruiterCompany(comp);
+    setRecruiterEmail(email);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn overflow-y-auto">
       <div
-        className="relative w-full max-w-lg rounded-3xl bg-[#090D16] border border-neutral-800 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="relative w-full max-w-lg rounded-3xl bg-[#090D16] border border-neutral-800 shadow-[0_25px_70px_rgba(0,0,0,0.9)] overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Subtle top accent gradient */}
+        {/* Dynamic accent gradient */}
         <div className="h-1.5 w-full bg-gradient-to-r from-teal-400 via-cyan-400 to-purple-500" />
 
         {/* Modal Header */}
-        <div className="px-6 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-neutral-800/80">
+        <div className="px-6 sm:px-8 pt-5 pb-4 flex items-center justify-between border-b border-neutral-800/80">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-2xl bg-teal-500/15 border border-teal-500/30 text-teal-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                Developer & Talent Portal
+              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                Visitor Check-In & Access Portal
               </h3>
               <p className="text-xs text-neutral-400">
-                JWT Authenticated • Role-Based Access Control
+                JWT Authenticated • Real-Time Lead & Session Intelligence
               </p>
             </div>
           </div>
@@ -134,38 +225,55 @@ export default function AuthModal() {
           </button>
         </div>
 
-        {/* Tab Selection */}
+        {/* 3-Tab Selector */}
         <div className="px-6 sm:px-8 pt-4">
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-neutral-900/90 border border-neutral-800">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("admin");
-                setErrorMsg(null);
-              }}
-              className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                activeTab === "admin"
-                  ? "bg-teal-500/20 text-teal-300 border border-teal-500/40 shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              <KeyRound className="w-3.5 h-3.5" />
-              <span>Developer Admin</span>
-            </button>
+          <div className="grid grid-cols-3 p-1 rounded-2xl bg-neutral-900/90 border border-neutral-800 text-[11px] font-bold">
             <button
               type="button"
               onClick={() => {
                 setActiveTab("recruiter");
                 setErrorMsg(null);
               }}
-              className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`py-2 px-2 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === "recruiter"
                   ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-sm"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
               <Briefcase className="w-3.5 h-3.5" />
-              <span>Recruiter Fast-Pass</span>
+              <span>Recruiter Pass</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("developer");
+                setErrorMsg(null);
+              }}
+              className={`py-2 px-2 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                activeTab === "developer"
+                  ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub Peer</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("admin");
+                setErrorMsg(null);
+              }}
+              className={`py-2 px-2 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                activeTab === "admin"
+                  ? "bg-teal-500/20 text-teal-300 border border-teal-500/40 shadow-sm"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>Admin Passkey</span>
             </button>
           </div>
         </div>
@@ -173,7 +281,7 @@ export default function AuthModal() {
         {/* Alerts */}
         <div className="px-6 sm:px-8 pt-3">
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2 animate-shake">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
               <span>{errorMsg}</span>
             </div>
@@ -186,9 +294,230 @@ export default function AuthModal() {
           )}
         </div>
 
-        {/* Form Body */}
+        {/* Tab 1: Recruiter / Visitor VIP Fast-Pass */}
         <div className="p-6 sm:p-8 pt-4">
-          {activeTab === "admin" ? (
+          {activeTab === "recruiter" && (
+            <form onSubmit={handleRecruiterSubmit} className="space-y-3.5">
+              <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-[11.5px] text-purple-200">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold text-purple-300 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" /> Recruiter & Talent Check-In
+                  </span>
+                  <span className="text-[10px] text-purple-400 font-mono">Instant Verified Badge</span>
+                </div>
+                Enter your details to receive an executive visitor pass, direct interview fast-track, and alert Anish of your interest.
+              </div>
+
+              {/* Quick Fill Pills */}
+              <div className="flex items-center gap-1.5 flex-wrap text-[10px]">
+                <span className="text-neutral-500">Quick Fill:</span>
+                <button
+                  type="button"
+                  onClick={() => quickRecruiterSample("Sarah Jenkins", "Google", "sarah.jenkins@google.com")}
+                  className="px-2 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-purple-500/50 cursor-pointer"
+                >
+                  Google
+                </button>
+                <button
+                  type="button"
+                  onClick={() => quickRecruiterSample("David Miller", "Stripe", "david@stripe.com")}
+                  className="px-2 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-purple-500/50 cursor-pointer"
+                >
+                  Stripe
+                </button>
+                <button
+                  type="button"
+                  onClick={() => quickRecruiterSample("Elena Rostova", "Microsoft", "elena@microsoft.com")}
+                  className="px-2 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-purple-500/50 cursor-pointer"
+                >
+                  Microsoft
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
+                    Your Name <span className="text-purple-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={recruiterName}
+                    onChange={(e) => setRecruiterName(e.target.value)}
+                    placeholder="e.g. Alex Vance"
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
+                    Work Email <span className="text-purple-400">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={recruiterEmail}
+                    onChange={(e) => setRecruiterEmail(e.target.value)}
+                    placeholder="e.g. alex@company.com"
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
+                    Company / Organization
+                  </label>
+                  <input
+                    type="text"
+                    value={recruiterCompany}
+                    onChange={(e) => setRecruiterCompany(e.target.value)}
+                    placeholder="e.g. Google, Seed Startup"
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
+                    Hiring Focus / Purpose
+                  </label>
+                  <select
+                    value={recruiterPurpose}
+                    onChange={(e) => setRecruiterPurpose(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white focus:outline-none focus:border-purple-500/60"
+                  >
+                    <option value="Hiring Full-Time Software Engineer">Full-Time Software Engineer</option>
+                    <option value="Software Engineering Internship">Software Engineering Internship</option>
+                    <option value="High-Impact Freelance / Contract">Freelance / Contract Project</option>
+                    <option value="General Technical Talent Screening">Technical Talent Screening</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-neutral-300 mb-1">
+                  Direct Note or Opportunity Details (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={recruiterNote}
+                  onChange={(e) => setRecruiterNote(e.target.value)}
+                  placeholder="Tell Anish about the role, team, or questions you have..."
+                  className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-purple-600 hover:opacity-95 text-xs font-bold text-white shadow-lg shadow-purple-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {isLoading ? (
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <Briefcase className="w-4 h-4" />
+                    <span>Get Verified Recruiter VIP Pass</span>
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+
+          {/* Tab 2: GitHub Developer Connect */}
+          {activeTab === "developer" && (
+            <form onSubmit={handleDeveloperSubmit} className="space-y-4">
+              <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-xs text-cyan-200 leading-relaxed">
+                <p className="font-bold flex items-center gap-1.5 text-cyan-300 mb-1">
+                  <Github className="w-4 h-4" /> Connect with GitHub Profile
+                </p>
+                Enter your GitHub handle to synchronize your real avatar, name, and public profile badge.
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
+                  GitHub Username
+                </label>
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs">@</span>
+                    <input
+                      type="text"
+                      value={githubUser}
+                      onChange={(e) => setGithubUser(e.target.value)}
+                      placeholder="e.g. torvalds or your-username"
+                      className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-500/60"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleFetchGithub()}
+                    disabled={isFetchingGithub || !githubUser.trim()}
+                    className="px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-cyan-400 hover:bg-neutral-800 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  >
+                    {isFetchingGithub ? (
+                      <span className="w-3.5 h-3.5 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin" />
+                    ) : (
+                      <>
+                        <Search className="w-3.5 h-3.5" />
+                        <span>Preview</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* GitHub Profile Preview Box */}
+              {githubData && (
+                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-cyan-500/30 flex items-center gap-3 animate-fadeIn">
+                  <img
+                    src={githubData.avatar_url || `https://github.com/${githubUser}.png`}
+                    alt={githubUser}
+                    className="w-12 h-12 rounded-full border border-cyan-400/50 object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-white truncate">{githubData.name || githubUser}</p>
+                    <p className="text-[11px] text-cyan-400 font-mono">@{githubUser}</p>
+                    {githubData.bio && (
+                      <p className="text-[10px] text-neutral-400 truncate mt-0.5">{githubData.bio}</p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
+                  Peer Reviewer Note / Feedback (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={devNote}
+                  onChange={(e) => setDevNote(e.target.value)}
+                  placeholder="Feedback on tech stack, code structure, or project architecture..."
+                  className="w-full px-3 py-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-cyan-500/60 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-500 to-blue-600 hover:opacity-95 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {isLoading ? (
+                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <Github className="w-4 h-4" />
+                    <span>Authorize GitHub Developer Session</span>
+                  </>
+                )}
+              </button>
+            </form>
+          )}
+
+          {/* Tab 3: Developer Admin Form */}
+          {activeTab === "admin" && (
             <form onSubmit={handleAdminSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
@@ -256,79 +585,7 @@ export default function AuthModal() {
                 )}
               </button>
             </form>
-          ) : (
-            <form onSubmit={handleRecruiterSubmit} className="space-y-4">
-              <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/25 text-xs text-purple-200 leading-relaxed">
-                <p className="font-bold flex items-center gap-1.5 text-purple-300 mb-1">
-                  <Sparkles className="w-4 h-4" /> Instant VIP Access for Hiring Teams
-                </p>
-                No password required! Get instant verified credentials access, direct calendar booking, and recruiter priority metrics.
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
-                  Your Name (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={recruiterName}
-                  onChange={(e) => setRecruiterName(e.target.value)}
-                  placeholder="e.g. Alex (Engineering Manager)"
-                  className="w-full px-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/30"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
-                  Company / Organization (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={recruiterCompany}
-                  onChange={(e) => setRecruiterCompany(e.target.value)}
-                  placeholder="e.g. Google, Stripe, Microsoft"
-                  className="w-full px-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/30"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-purple-600 hover:opacity-95 text-sm font-bold text-white shadow-lg shadow-purple-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-              >
-                {isLoading ? (
-                  <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <Briefcase className="w-4 h-4" />
-                    <span>Enter Recruiter VIP Mode</span>
-                  </>
-                )}
-              </button>
-            </form>
           )}
-
-          {/* Social SSO Divider */}
-          <div className="relative my-5">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-neutral-800" />
-            </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="bg-[#090D16] px-3 text-neutral-500 font-mono">
-                OR CONTINUE WITH
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGithubSubmit}
-            disabled={isLoading}
-            className="w-full py-2.5 px-4 rounded-xl bg-neutral-900 border border-neutral-800 hover:bg-neutral-850 hover:border-neutral-700 text-neutral-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-sm"
-          >
-            <GithubIcon className="w-4 h-4 text-white" />
-            <span>GitHub Developer SSO</span>
-          </button>
         </div>
 
         {/* Security Footer Details */}
@@ -339,7 +596,7 @@ export default function AuthModal() {
           </div>
           <div className="flex items-center gap-1.5">
             <Terminal className="w-3 h-3 text-purple-400" />
-            <span>Encrypted Token Audit</span>
+            <span>Visitor Intelligence Active</span>
           </div>
         </div>
       </div>

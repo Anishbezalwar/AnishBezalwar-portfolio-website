@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AuthUser, DecodedJwt, UserRole } from "../../../../types/auth";
+import { addOrUpdateVisitor } from "../../../../utils/visitorStore";
 
 // Helper to base64url encode
 function base64UrlEncode(obj: object | string): string {
@@ -14,7 +15,23 @@ function base64UrlEncode(obj: object | string): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { action, username, password, recruiterName, recruiterCompany } = body;
+    const {
+      action,
+      username,
+      password,
+      recruiterName,
+      recruiterEmail,
+      recruiterCompany,
+      recruiterPurpose,
+      recruiterNote,
+      recruiterLinkedin,
+      githubUsername,
+      developerName,
+      developerEmail,
+      developerCompany,
+      avatarUrl,
+      updatedUser,
+    } = body;
 
     let role: UserRole = "GUEST";
     let user: AuthUser;
@@ -44,36 +61,114 @@ export async function POST(req: NextRequest) {
           "admin:update_telemetry",
           "admin:export_credentials",
           "admin:view_audit_logs",
+          "admin:manage_visitors",
         ],
       };
     } else if (action === "recruiter_login") {
       role = "RECRUITER";
+      const cleanName = recruiterName?.trim() || "Verified Tech Recruiter";
+      const cleanEmail = recruiterEmail?.trim() || "recruiter@guest.dev";
+      const cleanCompany = recruiterCompany?.trim() || "Tech Talent Partner";
+      const cleanPurpose = recruiterPurpose?.trim() || "Full-Time & Sprints Hiring";
+      const cleanNote = recruiterNote?.trim() || "Checked in to review technical accomplishments and discuss engineering opportunities.";
+
       user = {
         id: `usr_rec_${Date.now()}`,
-        name: recruiterName?.trim() || "Verified Tech Recruiter",
-        email: "recruiter@guest.dev",
+        name: cleanName,
+        email: cleanEmail,
         role: "RECRUITER",
         avatar: "",
         title: "Technical Talent Lead",
-        company: recruiterCompany?.trim() || "Technology Partner",
+        company: cleanCompany,
+        linkedin: recruiterLinkedin?.trim() || undefined,
+        purpose: cleanPurpose,
+        note: cleanNote,
+        enteredAt: new Date().toISOString(),
         permissions: [
           "recruiter:priority_contact",
           "recruiter:verified_credentials",
           "recruiter:interview_fastpass",
+          "recruiter:download_profile",
         ],
       };
-    } else if (action === "github_login") {
-      role = "RECRUITER";
-      user = {
-        id: `usr_gh_${Date.now()}`,
-        name: "GitHub Developer / Reviewer",
-        email: "dev@github.com",
+
+      // Automatically capture into visitor store so portfolio owner gets full intelligence
+      addOrUpdateVisitor({
+        name: cleanName,
+        email: cleanEmail,
         role: "RECRUITER",
-        avatar: "",
-        title: "Open-Source Peer Reviewer",
-        company: "GitHub Ecosystem",
-        permissions: ["recruiter:verified_credentials", "reviewer:access_repos"],
+        title: "Technical Talent Lead",
+        company: cleanCompany,
+        linkedin: recruiterLinkedin?.trim() || undefined,
+        purpose: cleanPurpose,
+        note: cleanNote,
+        source: "Recruiter VIP Check-In",
+      });
+    } else if (action === "developer_login" || action === "github_login") {
+      role = "DEVELOPER";
+      const cleanGhUser = githubUsername?.trim() || "github-developer";
+      const cleanName = developerName?.trim() || (githubUsername?.trim() ? `${githubUsername.trim()} (GitHub Peer)` : "GitHub Developer / Reviewer");
+      const cleanEmail = developerEmail?.trim() || `${cleanGhUser.toLowerCase()}@github.peer`;
+      const cleanCompany = developerCompany?.trim() || "Open-Source Community";
+      const cleanAvatar = avatarUrl || (cleanGhUser ? `https://github.com/${cleanGhUser}.png` : "");
+      const cleanPurpose = "Peer Code Review & Technical Architecture Assessment";
+      const cleanNote = recruiterNote?.trim() || "Verified open-source peer developer evaluating portfolio projects and source code.";
+
+      user = {
+        id: `usr_dev_${Date.now()}`,
+        name: cleanName,
+        email: cleanEmail,
+        role: "DEVELOPER",
+        avatar: cleanAvatar,
+        title: "Software Engineer / Code Reviewer",
+        company: cleanCompany,
+        githubUsername: cleanGhUser,
+        purpose: cleanPurpose,
+        note: cleanNote,
+        enteredAt: new Date().toISOString(),
+        permissions: [
+          "recruiter:verified_credentials",
+          "reviewer:access_repos",
+          "reviewer:inspect_architecture",
+        ],
       };
+
+      // Automatically capture into visitor store
+      addOrUpdateVisitor({
+        name: cleanName,
+        email: cleanEmail,
+        role: "DEVELOPER",
+        title: "Software Engineer / Peer Reviewer",
+        company: cleanCompany,
+        githubUsername: cleanGhUser,
+        avatar: cleanAvatar,
+        purpose: cleanPurpose,
+        note: cleanNote,
+        source: "GitHub Developer Connect",
+      });
+    } else if (action === "update_profile" && updatedUser) {
+      user = {
+        ...updatedUser,
+      };
+      role = user.role || "GUEST";
+
+      // Sync updated profile to visitor store
+      if (user.role !== "ADMIN") {
+        addOrUpdateVisitor({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          title: user.title,
+          company: user.company,
+          githubUsername: user.githubUsername,
+          linkedin: user.linkedin,
+          avatar: user.avatar,
+          purpose: user.purpose || "Portfolio Review",
+          note: user.note,
+          source: "Profile Update",
+        });
+      }
     } else {
       return NextResponse.json({ error: "Unsupported authentication action" }, { status: 400 });
     }
@@ -94,6 +189,8 @@ export async function POST(req: NextRequest) {
       role: user.role,
       permissions: user.permissions,
       company: user.company || undefined,
+      githubUsername: user.githubUsername || undefined,
+      purpose: user.purpose || undefined,
       iat: now,
       exp: exp,
       iss: "https://anishbezalwar.dev/auth",
@@ -138,3 +235,4 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Internal server authentication failure" }, { status: 500 });
   }
 }
+

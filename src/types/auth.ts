@@ -1,4 +1,4 @@
-export type UserRole = "ADMIN" | "RECRUITER" | "GUEST";
+export type UserRole = "ADMIN" | "RECRUITER" | "DEVELOPER" | "GUEST";
 
 export interface AuthUser {
   id: string;
@@ -8,6 +8,11 @@ export interface AuthUser {
   avatar: string;
   title: string;
   company?: string;
+  githubUsername?: string;
+  linkedin?: string;
+  purpose?: string;
+  note?: string;
+  enteredAt?: string;
   permissions: string[];
 }
 
@@ -22,6 +27,9 @@ export interface DecodedJwt {
     email: string;
     role: UserRole;
     permissions: string[];
+    company?: string;
+    githubUsername?: string;
+    purpose?: string;
     iat: number;
     exp: number;
     iss: string;
@@ -54,4 +62,28 @@ export interface SecurityAuditLog {
   role: UserRole;
   ip: string;
   status: "SUCCESS" | "WARNING" | "INFO";
+}
+
+export interface VisitorEntry {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  title?: string;
+  company?: string;
+  githubUsername?: string;
+  linkedin?: string;
+  avatar?: string;
+  purpose: string;
+  note?: string;
+  enteredAt: string;
+  lastActive: string;
+  source?: string;
+}
+
+export interface VisitorStats {
+  total: number;
+  recruiters: number;
+  developers: number;
+  activeToday: number;
 }
