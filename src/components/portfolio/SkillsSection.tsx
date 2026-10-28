@@ -72,9 +72,9 @@ export default function SkillsSection() {
     "Languages",
     "Frontend",
     "Backend",
-    "Database",
+    "Databases",
     "Tools",
-    "Core CS",
+    "CS Fundamentals",
   ];
 
   const filteredSkills = skillsData.filter((skill) => {

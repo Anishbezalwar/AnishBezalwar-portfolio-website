@@ -59,136 +59,138 @@ export default function ResumeCenter() {
         {viewMode === "pdf" && (
           <div className="bg-white text-slate-900 shadow-2xl p-6 sm:p-12 rounded-2xl max-w-4xl mx-auto border border-neutral-200 font-sans leading-relaxed text-xs sm:text-sm">
             {/* Header */}
-            <div className="text-center pb-4 border-b-2 border-slate-800">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-blue-900 tracking-wide uppercase mb-1">
+            <div className="text-center pb-3 border-b-2 border-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1e3a8a] tracking-wide uppercase mb-1">
                 ANISH BEZALWAR
               </h1>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">
-                MERN Stack Developer | React.js · Node.js · Express.js · MongoDB
+              <p className="text-xs sm:text-sm font-bold text-slate-900">
+                Full-Stack Engineer | MERN Stack & Next.js Developer
               </p>
               <p className="text-[11px] text-slate-600 mt-1">
                 Nagpur, Maharashtra, India | +91 7666592371 | anishbezalwar17@gmail.com
               </p>
               <p className="text-[11px] text-blue-700 font-semibold mt-0.5">
                 <a href={profileData.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                  linkedin.com/in/AnishBezalwar
+                  linkedin.com/in/anishbezalwar
                 </a>{" "}
                 |{" "}
                 <a href={profileData.github} target="_blank" rel="noopener noreferrer" className="hover:underline">
                   github.com/Anishbezalwar
+                </a>{" "}
+                |{" "}
+                <a href={profileData.portfolio} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  anish-bezalwar-portfolio-website.vercel.app
                 </a>
               </p>
             </div>
 
             {/* PROFESSIONAL SUMMARY */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
                 PROFESSIONAL SUMMARY
               </h2>
-              <p className="text-slate-700 leading-relaxed text-xs">
-                MERN Stack Developer with hands-on experience building and deploying full-stack web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Skilled in designing secure RESTful APIs, JWT authentication, and responsive, production-ready interfaces with Tailwind CSS. Strong foundation in DSA, OOP, Operating Systems, Computer Networks, and Software Engineering, with internship exposure across full-stack, mobile, and ethical hacking domains.
+              <p className="text-slate-800 leading-relaxed text-xs text-justify">
+                B.Tech Computer Science & Engineering student (expected 2028) building full-stack web applications with React.js, Next.js, Node.js, Express.js, and MongoDB. Implemented JWT-secured REST APIs, MongoDB indexing, and responsive Tailwind CSS interfaces across two projects. Solid foundation in DSA, OOP, DBMS, and Operating Systems, with internship training in full-stack development and ethical hacking. Seeking a Full-Stack Engineer role in the MERN and Next.js ecosystem.
               </p>
             </div>
 
             {/* TECHNICAL SKILLS */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
                 TECHNICAL SKILLS
               </h2>
               <div className="space-y-1 text-xs text-slate-800">
-                <p><strong>Languages:</strong> Java, C, JavaScript</p>
-                <p><strong>Frontend:</strong> React, Next.js, HTML, CSS, Tailwind CSS</p>
-                <p><strong>Backend:</strong> Node.js, Express.js, RESTful APIs, JWT Authentication</p>
-                <p><strong>Database:</strong> MongoDB, Mongoose Pipeline, PostgreSQL, MongoDB Compass</p>
-                <p><strong>Tools & Platforms:</strong> Git, GitHub, Postman</p>
-                <p><strong>Core CS Concepts:</strong> DSA (C), OOPS (Java), Operating Systems, Computer Networks, Software Engineering</p>
+                <p><strong>Languages:</strong> JavaScript (ES6+), TypeScript, Java, C</p>
+                <p><strong>Frontend:</strong> React.js, Next.js, HTML5, CSS3, Tailwind CSS, Framer Motion</p>
+                <p><strong>Backend:</strong> Node.js, Express.js, RESTful APIs, JWT Authentication, MVC Architecture</p>
+                <p><strong>Databases:</strong> MongoDB, Mongoose (schema modeling, aggregation), PostgreSQL</p>
+                <p><strong>Tools:</strong> Git, GitHub, Postman, Vercel, VS Code</p>
+                <p><strong>CS Fundamentals:</strong> Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks</p>
               </div>
             </div>
 
             {/* PROJECTS */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
                 PROJECTS
               </h2>
               <div className="space-y-3 text-xs">
                 <div>
                   <div className="flex justify-between font-bold text-slate-900">
-                    <span>Online Food Ordering Platform — MERN Stack</span>
+                    <span>Online Food Ordering Platform | React.js, Node.js, Express.js, MongoDB, Tailwind CSS, JWT</span>
                   </div>
-                  <p className="italic text-slate-600 text-[11px] mb-1">Personal Project — Swiggy/Zomato-inspired full-stack ordering platform</p>
-                  <ul className="list-disc list-inside space-y-1 text-slate-700">
-                    <li>Architected and built a full-stack food ordering platform end-to-end using React.js, Node.js, Express.js, and MongoDB, covering restaurant discovery, cart management, and order placement.</li>
-                    <li>Implemented secure user authentication and protected routes using JWT, reducing unauthorized access risk across all order and account endpoints.</li>
-                    <li>Designed and deployed RESTful APIs with Express.js and optimized MongoDB queries using indexing and lean queries to improve data throughput.</li>
-                    <li>Built a fully responsive UI with React.js and Tailwind CSS, tested across mobile, tablet, and desktop breakpoints for a consistent cross-device experience.</li>
-                    <li>Structured the codebase using the MVC (Model-View-Controller) architecture pattern, improving maintainability and simplifying onboarding for new modules.</li>
+                  <ul className="list-disc list-inside space-y-1 text-slate-800 mt-1">
+                    <li>Built a full-stack food ordering application covering restaurant discovery, cart management, and order placement with a React.js frontend and Node.js/Express.js backend.</li>
+                    <li>Implemented JWT authentication and protected routes to secure order and account endpoints.</li>
+                    <li>Designed RESTful APIs using the MVC pattern and optimized MongoDB queries with indexing and lean queries.</li>
+                    <li>Developed a responsive Tailwind CSS interface tested across mobile, tablet, and desktop breakpoints.</li>
                   </ul>
                 </div>
 
                 <div>
                   <div className="flex justify-between font-bold text-slate-900">
-                    <span>MusicNext — Music Learning Platform</span>
+                    <span>
+                      MusicNext – Music Learning Platform | Next.js, TypeScript, Tailwind CSS, Framer Motion |{" "}
+                      <a href="https://github.com/Anishbezalwar/musicnext" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline font-bold">
+                        GitHub
+                      </a>
+                    </span>
                   </div>
-                  <p className="italic text-slate-600 text-[11px] mb-1">Frontend Development — Educational platform with interactive learning tools</p>
-                  <ul className="list-disc list-inside space-y-1 text-slate-700">
-                    <li>Developed a feature-rich educational platform with course management and student testimonial modules using React.js.</li>
-                    <li>Built custom frontend animations and interactive components to increase session engagement and improve navigation flow.</li>
-                    <li>Implemented a dark-theme responsive interface, improving visual clarity and accessibility across devices and screen sizes.</li>
+                  <ul className="list-disc list-inside space-y-1 text-slate-800 mt-1">
+                    <li>Built an educational music platform in Next.js and TypeScript with course management and student testimonial modules.</li>
+                    <li>Implemented animated, interactive UI components with Framer Motion to improve navigation flow.</li>
+                    <li>Designed a dark-theme, responsive layout with Tailwind CSS for mobile, tablet, and desktop screens.</li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            {/* INTERNSHIPS */}
+            {/* INTERNSHIPS & TRAINING */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
-                INTERNSHIPS
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+                INTERNSHIPS & TRAINING
               </h2>
-              <div className="grid grid-cols-2 gap-2 text-xs text-slate-800">
-                <p>• Java Full Stack Development</p>
-                <p>• Android App Development</p>
-                <p>• MERN Stack Development</p>
-                <p>• Ethical Hacking</p>
+              <div className="space-y-2 text-xs text-slate-800">
+                <div>
+                  <p className="font-bold text-slate-900">Python Full Stack Developer Intern | EduSkills Academy (Remote) | Oct 2025 (8 weeks)</p>
+                  <p className="list-item list-inside ml-2">Built REST API endpoints with structured error responses and ORM-based database integration, connected to a responsive client interface.</p>
+                </div>
+                <div>
+                  <p className="font-bold text-slate-900">Ethical Hacking Intern | EduSkills Academy (Remote) | 2026 (8 weeks)</p>
+                  <p className="list-item list-inside ml-2">Practiced vulnerability assessment and penetration testing with Kali Linux, covering OWASP issues such as SQL Injection and XSS.</p>
+                </div>
+                <p className="italic text-slate-700 pt-0.5">
+                  Also completed Java Full Stack Development and Android App Development internship training (EduSkills, 2025).
+                </p>
               </div>
             </div>
 
             {/* EDUCATION */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
                 EDUCATION
               </h2>
-              <div className="text-xs">
+              <div className="text-xs text-slate-800">
                 <div className="flex justify-between font-bold text-slate-900">
-                  <span>Bachelor of Technology (B.Tech), Computer Science & Engineering</span>
-                  <span>Expected 2028</span>
+                  <span>Bachelor of Technology (B.Tech), Computer Science & Engineering | 2024 – 2028 (Expected)</span>
                 </div>
-                <p className="text-slate-700 italic">St. Vincent Pallotti College of Engineering & Technology, Nagpur</p>
-                <ul className="list-disc list-inside space-y-0.5 text-slate-700 mt-1">
-                  <li><strong>CGPA:</strong> 8.00 / 10.00 (Current) — <strong>4th Semester SGPA:</strong> 9.2</li>
-                  <li><strong>Key Coursework:</strong> Data Structures & Algorithms, OOP, Operating Systems, DBMS, Computer Networks, Software Engineering, Web Technologies</li>
-                </ul>
+                <p className="text-slate-700">St. Vincent Pallotti College of Engineering & Technology, Nagpur, Maharashtra</p>
+                <p className="mt-0.5"><strong>CGPA:</strong> 8.00 / 10.00 (current) | <strong>Semester 4 SGPA:</strong> 9.2</p>
+                <p className="mt-0.5"><strong>Coursework:</strong> Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks, Software Engineering, Web Technologies</p>
               </div>
             </div>
 
             {/* CERTIFICATIONS */}
             <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
+              <h2 className="text-xs font-black text-[#1e3a8a] uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
                 CERTIFICATIONS
               </h2>
-              <div className="grid grid-cols-2 gap-2 text-xs text-slate-800">
-                <p>• Ethical Hacking</p>
-                <p>• Introduction to Generative AI</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-slate-800">
+                <p>• Object-Oriented Programming (Java) – CodeTantra, May 2026</p>
+                <p>• Database Management Systems – CodeTantra, May 2026</p>
+                <p>• Python Full Stack Completion Certificate – EduSkills Academy, Oct 2025</p>
+                <p>• Introduction to Generative AI – EduSkills, 2025</p>
               </div>
-            </div>
-
-            {/* LANGUAGES */}
-            <div className="mt-4">
-              <h2 className="text-xs font-black text-blue-900 uppercase tracking-widest border-b border-slate-300 pb-1 mb-2">
-                LANGUAGES
-              </h2>
-              <p className="text-xs text-slate-800">
-                English (Fluent) | Hindi (Proficient) | Marathi (Proficient)
-              </p>
             </div>
           </div>
         )}
@@ -244,27 +246,27 @@ export default function ResumeCenter() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
                   <span className="text-neutral-500 font-bold block mb-1">Languages</span>
-                  <span className="text-white font-semibold">Java, C, JavaScript</span>
+                  <span className="text-white font-semibold">JavaScript (ES6+), TypeScript, Java, C</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
                   <span className="text-neutral-500 font-bold block mb-1">Frontend</span>
-                  <span className="text-white font-semibold">React.js, Next.js 16, HTML, CSS, Tailwind CSS</span>
+                  <span className="text-white font-semibold">React.js, Next.js, HTML5, CSS3, Tailwind CSS, Framer Motion</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
                   <span className="text-neutral-500 font-bold block mb-1">Backend</span>
-                  <span className="text-white font-semibold">Node.js, Express.js, RESTful APIs, JWT Auth</span>
+                  <span className="text-white font-semibold">Node.js, Express.js, RESTful APIs, JWT Authentication, MVC</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
-                  <span className="text-neutral-500 font-bold block mb-1">Database</span>
-                  <span className="text-white font-semibold">MongoDB, Mongoose Pipeline, PostgreSQL, MongoDB Compass</span>
+                  <span className="text-neutral-500 font-bold block mb-1">Databases</span>
+                  <span className="text-white font-semibold">MongoDB, Mongoose (schema modeling, aggregation), PostgreSQL</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
-                  <span className="text-neutral-500 font-bold block mb-1">Tools & Platforms</span>
-                  <span className="text-white font-semibold">Git, GitHub, Postman</span>
+                  <span className="text-neutral-500 font-bold block mb-1">Tools</span>
+                  <span className="text-white font-semibold">Git, GitHub, Postman, Vercel, VS Code</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800">
-                  <span className="text-neutral-500 font-bold block mb-1">Core CS Concepts</span>
-                  <span className="text-white font-semibold">DSA (C), OOPS (Java), Operating Systems, DBMS, Computer Networks</span>
+                  <span className="text-neutral-500 font-bold block mb-1">CS Fundamentals</span>
+                  <span className="text-white font-semibold">DSA, OOP, DBMS, Operating Systems, Computer Networks</span>
                 </div>
               </div>
             </div>
@@ -274,35 +276,43 @@ export default function ResumeCenter() {
               <h4 className="text-sm font-bold text-teal-400 uppercase tracking-widest mb-3">Key Projects</h4>
               <div className="space-y-4">
                 <div className="p-5 rounded-2xl bg-neutral-900/60 border border-neutral-800 space-y-2">
-                  <h5 className="font-bold text-white text-base">Online Food Ordering Platform — MERN Stack</h5>
-                  <p className="text-xs text-teal-400 font-semibold">Personal Project — Swiggy/Zomato-inspired full-stack ordering platform</p>
+                  <h5 className="font-bold text-white text-base">Online Food Ordering Platform | React.js, Node.js, Express.js, MongoDB, Tailwind CSS, JWT</h5>
+                  <p className="text-xs text-teal-400 font-semibold">Full-Stack Application — Restaurant discovery, cart management & order placement</p>
                   <ul className="space-y-1 text-xs text-neutral-300 pt-1">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
-                      <span>Architected and built a full-stack food ordering platform end-to-end using React.js, Node.js, Express.js, and MongoDB.</span>
+                      <span>Built a full-stack food ordering application covering restaurant discovery, cart management, and order placement with React.js and Node.js/Express.js backend.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
-                      <span>Implemented secure user authentication and protected routes using JWT tokens.</span>
+                      <span>Implemented JWT authentication and protected routes to secure order and account endpoints.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
-                      <span>Optimized MongoDB queries using indexing and lean queries to improve data throughput.</span>
+                      <span>Designed RESTful APIs using the MVC pattern and optimized MongoDB queries with indexing and lean queries.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
+                      <span>Developed a responsive Tailwind CSS interface tested across mobile, tablet, and desktop breakpoints.</span>
                     </li>
                   </ul>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-neutral-900/60 border border-neutral-800 space-y-2">
-                  <h5 className="font-bold text-white text-base">MusicNext — Music Learning Platform</h5>
-                  <p className="text-xs text-cyan-400 font-semibold">Frontend Development — Educational platform with interactive learning tools</p>
+                  <h5 className="font-bold text-white text-base">MusicNext – Music Learning Platform | Next.js, TypeScript, Tailwind CSS, Framer Motion</h5>
+                  <p className="text-xs text-cyan-400 font-semibold">Educational Platform with course management and student testimonial modules</p>
                   <ul className="space-y-1 text-xs text-neutral-300 pt-1">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                      <span>Developed a feature-rich educational platform with course management and student testimonial modules using React.js.</span>
+                      <span>Built an educational music platform in Next.js and TypeScript with course management and student testimonial modules.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                      <span>Implemented a dark-theme responsive interface, improving visual clarity across all devices.</span>
+                      <span>Implemented animated, interactive UI components with Framer Motion to improve navigation flow.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                      <span>Designed a dark-theme, responsive layout with Tailwind CSS for mobile, tablet, and desktop screens.</span>
                     </li>
                   </ul>
                 </div>
@@ -311,19 +321,18 @@ export default function ResumeCenter() {
 
             {/* Internships in Dashboard View */}
             <div>
-              <h4 className="text-sm font-bold text-teal-400 uppercase tracking-widest mb-3">Domain Internships</h4>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-center font-bold text-white">
-                  Java Full Stack Development
+              <h4 className="text-sm font-bold text-teal-400 uppercase tracking-widest mb-3">Internships & Training</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1">
+                  <p className="font-bold text-white">Python Full Stack Developer Intern (Oct 2025)</p>
+                  <p className="text-neutral-400">EduSkills Academy (Remote, 8 weeks) — Built REST API endpoints with structured error responses and ORM integration.</p>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-center font-bold text-white">
-                  Android App Development
+                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1">
+                  <p className="font-bold text-white">Ethical Hacking Intern (2026)</p>
+                  <p className="text-neutral-400">EduSkills Academy (Remote, 8 weeks) — Practiced vulnerability assessment and penetration testing with Kali Linux (OWASP/SQLi/XSS).</p>
                 </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-center font-bold text-white">
-                  MERN Stack Development
-                </div>
-                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 text-center font-bold text-white">
-                  Ethical Hacking
+                <div className="p-3.5 rounded-xl bg-neutral-900/60 border border-neutral-800 col-span-1 sm:col-span-2">
+                  <p className="text-neutral-300 font-medium">Also completed Java Full Stack Development and Android App Development internship training (EduSkills, 2025).</p>
                 </div>
               </div>
             </div>
@@ -340,22 +349,27 @@ export default function ResumeCenter() {
                 <div className="flex flex-wrap gap-4 text-xs pt-1 font-semibold text-neutral-300">
                   <span>Current CGPA: <strong className="text-white">{educationData.cgpa}</strong></span>
                   <span>•</span>
-                  <span>4th Sem SGPA: <strong className="text-teal-400">{educationData.recentSgpa}</strong></span>
+                  <span>Semester 4 SGPA: <strong className="text-teal-400">{educationData.recentSgpa}</strong></span>
                 </div>
               </div>
             </div>
 
-            {/* Certifications & Languages */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800">
-                <h4 className="text-xs font-bold text-teal-400 uppercase tracking-widest mb-2">Certifications</h4>
-                <p className="text-xs text-white font-semibold">• Ethical Hacking (EduSkills)</p>
-                <p className="text-xs text-white font-semibold mt-1">• Introduction to Generative AI</p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800">
-                <h4 className="text-xs font-bold text-teal-400 uppercase tracking-widest mb-2">Languages</h4>
-                <p className="text-xs text-white font-semibold">English (Fluent) | Hindi (Proficient) | Marathi (Proficient)</p>
+            {/* Verified Certifications */}
+            <div>
+              <h4 className="text-sm font-bold text-teal-400 uppercase tracking-widest mb-3">Verified Certifications</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800 font-semibold text-white">
+                  • Object-Oriented Programming (Java) – CodeTantra (May 2026)
+                </div>
+                <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800 font-semibold text-white">
+                  • Database Management Systems – CodeTantra (May 2026)
+                </div>
+                <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800 font-semibold text-white">
+                  • Python Full Stack Completion Certificate – EduSkills (Oct 2025)
+                </div>
+                <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800 font-semibold text-white">
+                  • Introduction to Generative AI – EduSkills (2025)
+                </div>
               </div>
             </div>
           </div>

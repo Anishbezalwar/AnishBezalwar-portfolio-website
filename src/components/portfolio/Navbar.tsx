@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { FileDown, Menu, X, Mail, KeyRound, ShieldCheck, LogOut, Code2, ChevronDown, Sparkles } from "lucide-react";
+import { FileDown, Menu, X, KeyRound, ShieldCheck, LogOut, Code2, ChevronDown, Sparkles, UserCheck } from "lucide-react";
 import { profileData } from "../../data/profile";
-import { GithubIcon, LinkedinIcon } from "../ui/icons";
 import { useTypedRoles } from "../../hooks/useTypedRoles";
 import ProfileDialog from "./ProfileDialog";
 import { useAuth } from "../../context/AuthContext";
@@ -74,7 +73,6 @@ export default function Navbar({ onOpenCommandPalette }: NavbarProps) {
     { label: "Experience", id: "experience" },
     { label: "Projects", id: "projects" },
     { label: "Certificates", id: "certifications" },
-    { label: "Resume", id: "resume" },
     { label: "Contact", id: "contact" },
   ];
 
@@ -90,260 +88,287 @@ export default function Navbar({ onOpenCommandPalette }: NavbarProps) {
   return (
     <>
       <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 flex items-center justify-center pointer-events-none">
-        {/* Floating Rainbow Capsule Outer Border */}
-        <div className="relative w-full max-w-7xl rounded-2xl sm:rounded-full p-[1.5px] overflow-hidden shadow-[0_0_30px_rgba(6,182,212,0.2)] backdrop-blur-xl pointer-events-auto transition-all duration-300">
-          {/* Continuous Spinning Google-Style Rainbow Conic Gradient */}
+        {/* Floating Capsule with Animated Rainbow Conic Gradient Border */}
+        <div className="relative w-full max-w-7xl rounded-2xl sm:rounded-full p-[1.5px] overflow-hidden shadow-[0_10px_35px_-5px_rgba(0,0,0,0.8),0_0_25px_rgba(20,184,166,0.2)] backdrop-blur-xl pointer-events-auto transition-all duration-300">
+          {/* Continuous Spinning Rainbow Conic Gradient */}
           <span className="absolute inset-[-1000%] animate-border-spin bg-[conic-gradient(from_90deg_at_50%_50%,#ff2d55_0%,#ff9500_14%,#ffcc00_28%,#4cd964_42%,#5ac8fa_57%,#007aff_71%,#5856d6_85%,#ff2d55_100%)] opacity-85" />
 
           {/* Inner Dark Glass Navbar Body */}
-          <div className="relative w-full rounded-2xl sm:rounded-full bg-[#080B11]/90 backdrop-blur-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 lg:gap-6 border border-white/10">
-            {/* Brand Logo & Profile Photo Component */}
-            <div className="flex items-center gap-2.5 shrink-0">
+          <div className="relative w-full rounded-2xl sm:rounded-full bg-[#080B11]/92 backdrop-blur-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-4 border border-white/10">
+            
+            {/* Left: Brand Identity & Developer Profile Section */}
+            <div className="flex items-center gap-3 shrink-0">
+              {/* Profile Avatar with Status Ring */}
               <button
                 onClick={() => setProfileDialogOpen(true)}
-                aria-label="Open profile summary"
-                title="Click to view Profile Summary"
-                className="group relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2 border-teal-400/80 shadow-md shadow-teal-500/20 overflow-hidden cursor-pointer transition-all hover:scale-105 hover:border-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                aria-label="Open developer profile summary"
+                title="Click to view verified developer profile"
+                className="group relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border-2 border-teal-400/90 shadow-lg shadow-teal-500/25 overflow-visible cursor-pointer transition-all duration-300 hover:scale-105 hover:border-teal-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
               >
-                <img
-                  src="/profile.jpg"
-                  alt="Anish Bezalwar"
-                  className="h-full w-full object-cover scale-110 object-center rounded-full"
-                />
+                <div className="h-full w-full rounded-full overflow-hidden">
+                  <img
+                    src="/profile.jpg"
+                    alt={profileData.name}
+                    className="h-full w-full object-cover scale-110 object-center transition-transform duration-300 group-hover:scale-125"
+                  />
+                </div>
+                {/* Active Availability Pulse Dot */}
                 <span
-                  className="pointer-events-none absolute inset-[-4px] rounded-full border border-teal-400 opacity-0 transition-opacity group-hover:opacity-60"
-                  aria-hidden="true"
-                />
+                  className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#080B11] border border-teal-400/50"
+                  title="Available for opportunities"
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                </span>
               </button>
+
+              {/* Developer Name & Animated Role Headline */}
               <button
                 onClick={() => scrollToSection("hero")}
-                className="text-left w-[190px] sm:w-[230px] md:w-[250px] cursor-pointer group"
+                className="text-left flex flex-col justify-center min-w-0 cursor-pointer group"
+                title="Scroll to Top"
               >
-                <span className="text-sm sm:text-base font-black tracking-tight bg-gradient-to-r from-white via-neutral-200 to-teal-300 bg-clip-text text-transparent block leading-none group-hover:text-teal-300 transition-colors">
-                  ANISH BEZALWAR
-                </span>
-                <div className="text-[9.5px] sm:text-[10.5px] font-bold text-neutral-400 tracking-wide uppercase mt-1 flex items-center gap-1 min-h-[14px]">
-                  <span className="truncate">{displayedText}</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[13px] sm:text-[15px] font-black tracking-tight bg-gradient-to-r from-white via-neutral-100 to-teal-200 bg-clip-text text-transparent leading-none group-hover:text-teal-300 transition-colors">
+                    {profileData.name.toUpperCase()}
+                  </span>
+                  <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-[9px] font-mono font-semibold text-teal-300">
+                    DEV
+                  </span>
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-neutral-400 tracking-wide uppercase mt-1 flex items-center gap-1 min-h-[15px]">
+                  <span className="text-teal-400/90 font-mono text-[10px] sm:text-[10.5px] truncate max-w-[150px] sm:max-w-[210px]">
+                    {displayedText}
+                  </span>
                   <span className="inline-block w-0.5 h-2.5 bg-teal-400 animate-pulse shrink-0" />
                 </div>
               </button>
             </div>
 
-          {/* Desktop Navigation Links (Perfectly Centered) */}
-          <nav className="hidden lg:flex items-center gap-1 bg-neutral-900/80 border border-neutral-800/80 rounded-full px-3.5 py-1.5 backdrop-blur-md absolute left-1/2 -translate-x-1/2">
+            {/* Center: Desktop Navigation Links (Responsive, zero-collision flow) */}
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-neutral-900/80 border border-neutral-800/80 rounded-full px-2.5 py-1 backdrop-blur-md shrink-0">
+              {navLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    activeSection === link.id
+                      ? "bg-teal-500/20 border border-teal-500/40 text-teal-300 shadow-[0_0_12px_rgba(20,184,166,0.3)] font-bold"
+                      : "text-neutral-400 hover:text-white hover:bg-neutral-800/60"
+                  }`}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </nav>
+
+            {/* Right: User Profile / Auth Section + Resume CTA (No Social Logos) */}
+            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+              {/* Authentication & User Profile Section */}
+              {isAuthenticated ? (
+                <div className="relative" ref={dropdownRef}>
+                  <button
+                    onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-md ${
+                      role === "ADMIN"
+                        ? "bg-teal-500/15 border-teal-500/40 text-teal-300 hover:bg-teal-500/25 shadow-teal-500/10"
+                        : "bg-purple-500/15 border-purple-500/40 text-purple-300 hover:bg-purple-500/25 shadow-purple-500/10"
+                    }`}
+                    title="User Profile & Session Controls"
+                  >
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-black/40 border border-white/10 shrink-0">
+                      {role === "ADMIN" ? (
+                        <ShieldCheck className="w-3 h-3 text-teal-400" />
+                      ) : (
+                        <UserCheck className="w-3 h-3 text-purple-400" />
+                      )}
+                    </div>
+                    <span className="max-w-[95px] truncate font-medium text-white">{user?.name}</span>
+                    <span className="px-1.5 py-0.5 rounded-full bg-black/60 text-[9px] font-mono uppercase tracking-wider text-neutral-300 border border-white/5">
+                      {role}
+                    </span>
+                    <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-200 ${userDropdownOpen ? "rotate-180" : ""}`} />
+                  </button>
+
+                  {/* User Profile Dropdown Menu */}
+                  {userDropdownOpen && (
+                    <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#0C101A]/95 backdrop-blur-2xl border border-neutral-800 shadow-2xl p-2 z-50 animate-fadeIn text-xs">
+                      {/* User Profile Info Card */}
+                      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 mb-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <div className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-black ${role === "ADMIN" ? "bg-teal-500/20 text-teal-300 border border-teal-500/40" : "bg-purple-500/20 text-purple-300 border border-purple-500/40"}`}>
+                            {user?.name?.charAt(0) || "U"}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-bold text-white truncate text-xs">{user?.name}</p>
+                            <p className="text-[10.5px] text-neutral-400 truncate">{user?.email}</p>
+                          </div>
+                        </div>
+                        <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[10px]">
+                          <span className="text-teal-400 font-mono flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                            JWT Verified
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded bg-black/40 text-[9px] font-mono text-neutral-400">
+                            {role} ACCESS
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          setUserDropdownOpen(false);
+                          scrollToSection("dashboard");
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+                        <span>Developer Dashboard</span>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setUserDropdownOpen(false);
+                          openJwtInspector();
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
+                      >
+                        <Code2 className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Inspect JWT Token Claims</span>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setUserDropdownOpen(false);
+                          setProfileDialogOpen(true);
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
+                      >
+                        <UserCheck className="w-3.5 h-3.5 text-purple-400" />
+                        <span>View Profile Card</span>
+                      </button>
+
+                      <div className="my-1 border-t border-neutral-800/80" />
+
+                      <button
+                        onClick={() => {
+                          setUserDropdownOpen(false);
+                          logout();
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer text-left font-bold"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <button
+                  onClick={() => openAuthModal("admin")}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold hover:bg-teal-500/20 hover:border-teal-400 transition-all cursor-pointer shadow-sm group"
+                  title="Developer & Recruiter Access Portal"
+                >
+                  <KeyRound className="w-3.5 h-3.5 text-teal-400 group-hover:rotate-12 transition-transform" />
+                  <span>Portal</span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-teal-500/20 text-teal-300 text-[9px] font-mono uppercase tracking-wider">
+                    VIP
+                  </span>
+                </button>
+              )}
+
+              {/* Resume CTA Button */}
+              <button
+                onClick={() => scrollToSection("resume")}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-teal-500 via-cyan-500 to-purple-600 text-xs font-bold text-white shadow-lg shadow-teal-500/25 hover:opacity-95 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
+                title="View & Download Official Verified Resume"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                <span>Resume</span>
+              </button>
+            </div>
+
+            {/* Mobile Hamburger Button */}
+            <div className="flex lg:hidden items-center gap-2">
+              <button
+                onClick={() => scrollToSection("resume")}
+                className="flex sm:hidden items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 text-[11px] font-bold text-white shadow-md shadow-teal-500/20"
+              >
+                <FileDown className="w-3 h-3" /> Resume
+              </button>
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Drawer Menu */}
+        {mobileMenuOpen && (
+          <div className="absolute top-16 left-4 right-4 bg-[#0B0F19]/95 backdrop-blur-2xl border border-neutral-800/90 rounded-2xl p-6 space-y-3 shadow-2xl animate-fadeIn pointer-events-auto">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  activeSection === link.id
-                    ? "bg-teal-500/20 border border-teal-500/40 text-teal-300 shadow-[0_0_12px_rgba(20,184,166,0.3)]"
-                    : "text-neutral-400 hover:text-white hover:bg-neutral-800/50"
-                }`}
+                className="w-full text-left py-2 text-sm font-semibold text-neutral-300 hover:text-teal-400 transition-colors"
               >
                 {link.label}
               </button>
             ))}
-          </nav>
 
-          {/* Right Action Icons & Buttons (Auth, GitHub, LinkedIn, Email, Resume) */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
-            {/* Authentication Controls */}
-            {isAuthenticated ? (
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-sm ${
-                    role === "ADMIN"
-                      ? "bg-teal-500/15 border-teal-500/40 text-teal-300 hover:bg-teal-500/25"
-                      : "bg-purple-500/15 border-purple-500/40 text-purple-300 hover:bg-purple-500/25"
-                  }`}
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span className="max-w-[90px] truncate">{user?.name}</span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-black/40 text-[9.5px] font-mono uppercase tracking-wider">
-                    {role}
-                  </span>
-                  <ChevronDown className="w-3 h-3 opacity-70" />
-                </button>
+            <div className="pt-4 border-t border-neutral-800 flex items-center justify-between">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setProfileDialogOpen(true);
+                }}
+                className="text-xs font-semibold text-teal-400 hover:underline"
+              >
+                View Profile Details
+              </button>
 
-                {/* Dropdown Menu */}
-                {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#0C101A]/95 backdrop-blur-xl border border-neutral-800 shadow-2xl p-2 z-50 animate-fadeIn text-xs">
-                    <div className="p-2.5 border-b border-neutral-800/80 mb-1">
-                      <p className="font-bold text-white truncate">{user?.name}</p>
-                      <p className="text-[11px] text-neutral-400 truncate">{user?.email}</p>
-                      <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-teal-400 font-mono">
-                        <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
-                        <span>JWT Valid • Session Active</span>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        scrollToSection("dashboard");
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                      <span>Developer Dashboard</span>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        openJwtInspector();
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors cursor-pointer text-left"
-                    >
-                      <Code2 className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>Inspect JWT Token Claims</span>
-                    </button>
-
-                    <div className="my-1 border-t border-neutral-800/80" />
-
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        logout();
-                      }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer text-left font-bold"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Sign Out</span>
-                    </button>
-                  </div>
+              <div className="flex items-center gap-2">
+                {isAuthenticated ? (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                    }}
+                    className="px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-300"
+                  >
+                    Logout
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal("admin");
+                    }}
+                    className="px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-500/40 text-xs font-bold text-teal-300"
+                  >
+                    Portal Sign In
+                  </button>
                 )}
+                <button
+                  onClick={() => scrollToSection("resume")}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-xs font-bold text-white shadow-md"
+                >
+                  Download Resume
+                </button>
               </div>
-            ) : (
-              <button
-                onClick={() => openAuthModal("admin")}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-bold hover:bg-teal-500/20 hover:border-teal-400 transition-all cursor-pointer shadow-sm"
-                title="Developer & Recruiter Authentication Portal"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-teal-400" />
-                <span>Sign In</span>
-              </button>
-            )}
-
-            <a
-              href={profileData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 hover:text-white hover:border-purple-500/60 hover:shadow-[0_0_15px_rgba(168,85,247,0.35)] hover:scale-110 active:scale-95 transition-all shadow-sm group"
-              title="GitHub Profile"
-            >
-              <GithubIcon className="w-4 h-4 text-purple-400 group-hover:scale-105 transition-transform" />
-            </a>
-
-            <a
-              href={profileData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-500/60 hover:shadow-[0_0_15px_rgba(59,130,246,0.35)] hover:scale-110 active:scale-95 transition-all shadow-sm group"
-              title="LinkedIn Profile"
-            >
-              <LinkedinIcon className="w-4 h-4 text-blue-400 group-hover:scale-105 transition-transform" />
-            </a>
-
-            <a
-              href={`mailto:${profileData.email}`}
-              className="p-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 hover:text-white hover:border-teal-500/60 hover:shadow-[0_0_15px_rgba(20,184,166,0.35)] hover:scale-110 active:scale-95 transition-all shadow-sm group"
-              title="Send Email"
-            >
-              <Mail className="w-4 h-4 text-teal-400 group-hover:scale-105 transition-transform" />
-            </a>
-
-            <button
-              onClick={() => scrollToSection("resume")}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-500 via-cyan-500 to-purple-600 text-xs font-bold text-white shadow-lg shadow-teal-500/20 hover:opacity-95 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer ml-1"
-            >
-              <FileDown className="w-3.5 h-3.5" /> Resume
-            </button>
-          </div>
-
-
-          {/* Mobile Hamburger Button */}
-          <div className="flex sm:hidden items-center">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="absolute top-16 left-4 right-4 bg-[#0B0F19]/95 backdrop-blur-2xl border border-neutral-800/90 rounded-2xl p-6 space-y-3 shadow-2xl animate-fadeIn pointer-events-auto">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollToSection(link.id)}
-              className="w-full text-left py-2 text-sm font-semibold text-neutral-300 hover:text-teal-400"
-            >
-              {link.label}
-            </button>
-          ))}
-          <div className="pt-4 border-t border-neutral-800 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <a
-                href={profileData.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-neutral-900 text-neutral-300"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={profileData.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-neutral-900 text-neutral-300"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-            </div>
-            <div className="flex items-center gap-2">
-              {isAuthenticated ? (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    logout();
-                  }}
-                  className="px-3 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-xs font-bold text-red-300"
-                >
-                  Logout
-                </button>
-              ) : (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openAuthModal("admin");
-                  }}
-                  className="px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-500/40 text-xs font-bold text-teal-300"
-                >
-                  Sign In
-                </button>
-              )}
-              <button
-                onClick={() => scrollToSection("resume")}
-                className="px-4 py-2 rounded-xl bg-teal-500 text-xs font-bold text-white"
-              >
-                Download Resume
-              </button>
             </div>
           </div>
-        </div>
-      )}
-    </header>
-    <ProfileDialog
-      open={profileDialogOpen}
-      onOpenChange={setProfileDialogOpen}
-    />
-  </>
+        )}
+      </header>
+
+      {/* Verified Profile Dialog Modal */}
+      <ProfileDialog
+        open={profileDialogOpen}
+        onOpenChange={setProfileDialogOpen}
+      />
+    </>
   );
 }

@@ -101,20 +101,20 @@ export default function HeroSection() {
         {/* Quick Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl pt-8 border-t border-neutral-900">
           <div className="p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <p className="text-2xl font-black text-white">15+</p>
-            <p className="text-xs text-neutral-400 font-medium">Projects Built</p>
+            <p className="text-2xl font-black text-white">8.00</p>
+            <p className="text-xs text-neutral-400 font-medium">B.Tech CGPA (Current)</p>
           </div>
           <div className="p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
             <p className="text-2xl font-black text-teal-400">9.2</p>
             <p className="text-xs text-neutral-400 font-medium">Semester 4 SGPA</p>
           </div>
           <div className="p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <p className="text-2xl font-black text-purple-400">4+</p>
-            <p className="text-xs text-neutral-400 font-medium">Domain Internships</p>
+            <p className="text-2xl font-black text-purple-400">4</p>
+            <p className="text-xs text-neutral-400 font-medium">Domain Internships & Training</p>
           </div>
           <div className="p-4 rounded-2xl bg-neutral-900/40 border border-neutral-800/60 backdrop-blur-sm">
-            <p className="text-2xl font-black text-blue-400">200+</p>
-            <p className="text-xs text-neutral-400 font-medium">DSA Problems</p>
+            <p className="text-2xl font-black text-blue-400">5</p>
+            <p className="text-xs text-neutral-400 font-medium">Verified Certifications</p>
           </div>
         </div>
       </div>

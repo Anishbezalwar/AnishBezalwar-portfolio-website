@@ -40,13 +40,15 @@ export default function ProfileDialog({ open, onOpenChange }: ProfileDialogProps
 
   const stackList = [
     "React.js",
-    "Next.js 16",
+    "Next.js",
+    "TypeScript",
     "Node.js",
     "Express.js",
     "MongoDB",
     "Java",
     "C",
     "Tailwind CSS",
+    "JWT Auth",
     "REST APIs",
     "Git",
   ];
